@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b20">
+  <meta name="description" content="A magical, personalized birthday journey.">
+  <title>The Enchanted Birthday Kingdom ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loader" class="loader">
+    <div class="loader-orbit"><span>✦</span></div>
+    <p>Preparing a little universe of magic…</p>
+    <div class="load-track"><i id="load-progress"></i></div>
+  </div>
+
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" id="brand-home"><span>✧</span> Enchanted Kingdom</a>
+    <div class="top-actions">
+      <button class="icon-btn" id="sound-toggle" aria-label="Toggle sound">♫</button>
+      <button class="icon-btn" id="nav-toggle" aria-label="Open journey menu">☰</button>
+    </div>
+  </header>
+
+  <aside id="journey-nav" class="journey-nav">
+    <div class="nav-head"><span>Your journey</span><button id="nav-close" class="tiny-btn">×</button></div>
+    <div id="nav-items"></div>
+    <button class="outline-btn full" id="open-dashboard">⚙ Customize kingdom</button>
+  </aside>
+
+  <main id="experience">
+    <div class="journey-meta">
+      <span id="scene-count">01 / 11</span>
+      <div class="progress-line"><i id="journey-progress"></i></div>
+      <span id="scene-name">The Bloom</span>
+    </div>
+
+    <section class="scene active" data-title="The Bloom" id="scene-0">
+      <div class="scene-inner flower-scene">
+        <p class="eyebrow">A little magic is awakening</p>
+        <h1 class="hero-title">Somewhere in this universe,<br><em>something beautiful</em><br>is about to bloom…</h1>
+        <button id="seed-button" class="seed-button" aria-label="Wake the magical seed"><span>✦</span></button>
+        <div id="flower" class="flower" aria-hidden="true">
+          <div class="stem"></div><div class="leaf leaf-left"></div><div class="leaf leaf-right"></div>
+          <div class="flower-head">
+            <i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i>
+            <b class="flower-core">✧</b>
+          </div>
+        </div>
+        <p class="scene-quote" id="opening-text">Some moments are too beautiful to be ordinary.</p>
+        <button class="primary-btn continue-after-bloom" id="bloom-continue">Continue <span>→</span></button>
+        <p class="micro-hint" id="seed-hint">Tap the glowing seed to begin</p>
+      </div>
+    </section>
+
+    <section class="scene" data-title="The Birthday" id="scene-1">
+      <div class="scene-inner celebration-scene">
+        <div class="orbit-ring">✧　✦　✧</div>
+        <p class="eyebrow">A very special day has arrived</p>
+        <p class="script-line">Today, the universe celebrates</p>
+        <h1 class="birthday-name" id="birthday-name">Someone Wonderful</h1>
+        <h2 class="birthday-heading">HAPPY BIRTHDAY!</h2>
+        <p class="lead" id="birthday-greeting">Today, the universe has another reason to celebrate.</p>
+        <div class="celebration-icons">✦　♡　✧　♡　✦</div>
+        <button class="primary-btn next-scene">Let the magic continue →</button>
+      </div>
+    </section>
+
+    <section class="scene" data-title="The Cake" id="scene-2">
+      <div class="scene-inner cake-scene">
+        <p class="eyebrow">A wish is waiting to be made</p>
+        <h2 class="section-title">Make a wish <em>upon the candles</em></h2>
+        <p class="lead">Close your eyes, make a wish, and let the magic begin.</p>
+        <div class="cake-wrap">
+          <div class="candles" id="candles">
+            <div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div>
+          </div>
+          <div class="cake-top"></div><div class="cake-layer layer-two"></div><div class="cake-layer layer-one"></div>
+          <div class="cake-plate"></div>
+        </div>
+        <p class="cake-message" id="cake-message">May every wish find its way to you.</p>
+        <div class="button-row"><button id="blow-candles" class="primary-btn">✧ Blow the candles</button><button id="relight-candles" class="outline-btn">Relight</button></div>
+      </div>
+    </section>
+
+    <section class="scene" data-title="Our Memories" id="scene-3">
+      <div class="scene-inner wide">
+        <p class="eyebrow">A collection of little forever moments</p>
+        <h2 class="section-title">Little Moments,<br><em>Endless Memories</em></h2>
+        <div id="memory-gallery" class="memory-gallery"></div>
+        <div class="button-row"><button id="slideshow" class="outline-btn">▶ Start slideshow</button><button class="primary-btn next-scene">Keep wandering →</button></div>
+      </div>
+    </section>
+
+    <section class="scene" data-title="Our Song" id="scene-4">
+      <div class="scene-inner music-scene">
+        <p class="eyebrow">A melody for this moment</p>
+        <h2 class="section-title">Press play on <em>a memory</em></h2>
+        <div class="vinyl"><div class="vinyl-label">♡</div></div>
+        <p class="track-title" id="track-title">A song for you</p><p class="track-artist" id="track-artist">Your chosen soundtrack</p>
+        <div class="equalizer" id="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="audio-controls">
+          <button id="music-prev" class="icon-btn">|◀</button><button id="music-play" class="play-btn">▶</button><button id="music-next" class="icon-btn">▶|</button>
+        </div>
+        <input id="music-progress" class="range" type="range" min="0" max="100" value="0" aria-label="Song progress">
+        <div class="audio-times"><span id="music-current">0:00</span><span id="music-duration">0:00</span></div>
+        <label class="volume-label">Volume <input id="music-volume" type="range" min="0" max="1" step=".01" value=".7"></label>
+        <p class="micro-hint">Music begins only when you press play.</p>
+      </div>
+    </section>
+
+    <section class="scene" data-title="Balloon Wishes" id="scene-5">
+      <div class="scene-inner wide balloon-scene">
+        <p class="eyebrow">A little message is floating your way</p>
+        <h2 class="section-title">Pop a balloon,<br><em>discover a wish</em></h2>
+        <div id="balloon-field" class="balloon-field"></div>
+        <div id="balloon-message" class="message-reveal" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="scene" data-title="The Treasure" id="scene-6">
+      <div class="scene-inner">
+        <p class="eyebrow">Something precious is hidden inside</p>
+        <h2 class="section-title">A little <em>treasure</em> for you</h2>
+        <button id="treasure-chest" class="treasure-chest" aria-label="Open treasure chest"><span class="chest-lock">✧</span><span class="chest-glow"></span></button>
+        <p class="lead">Tap the chest to discover your surprise.</p>
+        <div id="treasure-message" class="message-reveal"></div>
+      </div>
+    </section>
+
+    <section class="scene" data-title="The Memory Jar" id="scene-7">
+      <div class="scene-inner">
+        <p class="eyebrow">Tiny stars, treasured thoughts</p>
+        <h2 class="section-title">The <em>Memory Jar</em></h2>
+        <div class="jar"><div class="jar-neck"></div><div id="jar-stars" class="jar-stars"></div></div>
+        <p class="lead">Choose a star and let a memory find you.</p>
+        <div id="jar-message" class="message-reveal"></div>
+      </div>
+    </section>
+
+    <section class="scene" data-title="The Letter" id="scene-8">
+      <div class="scene-inner letter-scene">
+        <p class="eyebrow">A little something from my heart</p>
+        <h2 class="section-title">Words meant <em>just for you</em></h2>
+        <button id="envelope" class="envelope" aria-label="Open birthday letter"><span class="wax-seal">♡</span><span class="envelope-flap"></span></button>
+        <div id="letter-paper" class="letter-paper">
+          <div class="letter-content"><p class="letter-to" id="letter-to">Dear friend,</p><p id="letter-body"></p><p class="letter-sign" id="letter-sign">With love,</p><p class="letter-sender" id="letter-sender"></p></div>
+          <button id="letter-close" class="tiny-btn">Close letter ×</button>
+        </div>
+        <p class="micro-hint">Tap the envelope to open your letter.</p>
+      </div>
+    </section>
+
+    <section class="scene" data-title="Shooting Stars" id="scene-9">
+      <div class="scene-inner star-scene">
+        <p class="eyebrow">The night sky has a wish for you</p>
+        <h2 class="section-title">Make a wish <em>on a shooting star</em></h2>
+        <div class="starfield" id="shooting-stars"></div>
+        <p class="lead">Tap a passing star to reveal a wish.</p>
+        <div id="star-wish" class="message-reveal"></div>
+      </div>
+    </section>
+
+    <section class="scene finale" data-title="The Grand Finale" id="scene-10">
+      <div class="scene-inner finale-inner">
+        <p class="eyebrow">And now, one last little bit of magic…</p>
+        <div class="final-sparkle">✧ ✦ ✧</div>
+        <h1 class="final-title">May your life always bloom with happiness,</h1>
+        <p class="final-message" id="final-message">May your dreams shine brighter than the stars, and may every tomorrow be more beautiful than yesterday.</p>
+        <h2 class="final-birthday">HAPPY BIRTHDAY ONCE AGAIN,<br><em id="final-name">YOU</em>! ❤️</h2>
+        <div class="final-actions"><button id="replay-all" class="primary-btn">↺ Replay the journey</button><button id="revisit-memories" class="outline-btn">♡ Revisit memories</button><button id="secret-unlock" class="text-btn">A tiny secret ✧</button></div>
+        <div id="secret-message" class="message-reveal">You are someone's favourite kind of magic. Never forget that. ✨</div>
+        <div class="closing-stars">✦　♡　✧　♡　✦</div>
+      </div>
+    </section>
+
+    <div class="scene-controls"><button id="prev-scene" class="outline-btn">← Previous</button><button id="skip-scene" class="text-btn">Skip animation</button><button id="next-scene" class="primary-btn">Next →</button></div>
+  </main>
+
+  <button id="dashboard-fab" class="dashboard-fab" title="Customize">⚙</button>
+
+  <div id="dashboard" class="dashboard">
+    <div class="dashboard-panel">
+      <div class="dashboard-header"><div><p class="eyebrow">Behind the magic</p><h2>Kingdom Studio</h2></div><button id="dashboard-close" class="tiny-btn">×</button></div>
+      <div id="dashboard-login" class="login-panel">
+        <p>Enter your studio password to personalize this birthday world.</p>
+        <input id="dashboard-password" type="password" placeholder="Studio password" autocomplete="current-password">
+        <button id="dashboard-login-btn" class="primary-btn full">Unlock studio</button>
+        <small>Default password: <b>magic123</b> — change it in the settings after unlocking.</small>
+      </div>
+      <div id="dashboard-content" class="dashboard-content hidden">
+        <div class="dashboard-tabs">
+          <button class="tab active" data-tab="personal">Details</button><button class="tab" data-tab="messages">Messages</button><button class="tab" data-tab="photos">Photos</button><button class="tab" data-tab="music">Music</button><button class="tab" data-tab="style">Style</button><button class="tab" data-tab="backup">Backup</button>
+        </div>
+        <div class="tab-content active" id="tab-personal">
+          <label>Birthday person's name<input data-config="name" placeholder="Name"></label>
+          <label>Sender's name<input data-config="sender" placeholder="Your name"></label>
+          <label>Birthday date<input data-config="date" type="date"></label>
+          <label>Age (optional)<input data-config="age" placeholder="Age"></label>
+          <label>Studio password<input id="new-password" type="password" placeholder="Change dashboard password"></label>
+        </div>
+        <div class="tab-content" id="tab-messages">
+          <label>Opening quote<textarea data-config="opening"></textarea></label>
+          <label>Birthday greeting<textarea data-config="greeting"></textarea></label>
+          <label>Cake wish<textarea data-config="cake"></textarea></label>
+          <label>Treasure surprise<textarea data-config="treasure"></textarea></label>
+          <label>Final message<textarea data-config="final"></textarea></label>
+          <label>Birthday letter<textarea data-config="letter" rows="6"></textarea></label>
+          <label>Letter recipient<input data-config="letterTo"></label>
+          <label>Balloon messages <small>One per line. Add as many as you like.</small><textarea data-config="balloons" rows="10"></textarea></label>
+          <label>Memory jar messages <small>One per line.</small><textarea data-config="jar" rows="8"></textarea></label>
+          <label>Shooting star wishes <small>One per line.</small><textarea data-config="wishes" rows="8"></textarea></label>
+        </div>
+        <div class="tab-content" id="tab-photos">
+          <label>Add photographs<input id="photo-upload" type="file" accept="image/*" multiple></label>
+          <p class="helper">Add photos, then edit each caption and date below. Stored in this browser using IndexedDB.</p>
+          <div id="photo-manager"></div>
+        </div>
+        <div class="tab-content" id="tab-music">
+          <label>Upload songs (MP3/audio)<input id="audio-upload" type="file" accept="audio/*" multiple></label>
+          <p class="helper">Audio files are stored locally in this browser. Select play in the music scene to start.</p>
+          <div id="music-manager"></div>
+          <label>Starting track title<input data-config="trackTitle"></label>
+          <label>Artist name<input data-config="trackArtist"></label>
+          <label class="check-label"><input type="checkbox" data-config="musicEnabled"> Enable music player</label>
+        </div>
+        <div class="tab-content" id="tab-style">
+          <label>Theme<select data-config="theme"><option value="midnight">Midnight violet</option><option value="rose">Rose garden</option><option value="aurora">Aurora dream</option></select></label>
+          <label>Accent color<input data-config="accent" type="color"></label>
+          <label>Animation intensity<input data-config="intensity" type="range" min="0" max="2" step=".1"></label>
+          <label class="check-label"><input type="checkbox" data-config="particles"> Magical particles</label>
+          <label class="check-label"><input type="checkbox" data-config="soundEffects"> Sound effects</label>
+        </div>
+        <div class="tab-content" id="tab-backup">
+          <button id="save-config" class="primary-btn full">Save all changes</button>
+          <button id="export-config" class="outline-btn full">Export settings JSON</button>
+          <label class="file-button">Import settings JSON<input id="import-config" type="file" accept="application/json"></label>
+          <button id="reset-config" class="danger-btn full">Reset customization</button>
+          <p class="helper">Exported JSON contains text and configuration. Photos and audio are stored separately in this browser; keep original media files as a backup.</p>
+          <button id="logout-dashboard" class="text-btn">Lock studio</button>
+        </div>
+        <div class="dashboard-footer"><span id="save-status">Changes are saved locally when you press Save.</span><button id="save-bottom" class="primary-btn">Save changes</button></div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio-player" preload="metadata"></audio>
+  <div id="lightbox" class="lightbox"><button id="lightbox-close" class="tiny-btn">×</button><img id="lightbox-image" alt="Selected memory"><p id="lightbox-caption"></p></div>
+  <script src="script.js"></script>
+</body>
+</html>
